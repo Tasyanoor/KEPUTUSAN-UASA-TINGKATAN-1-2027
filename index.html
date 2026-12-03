@@ -59,7 +59,7 @@ const kc=k=>k=='PI'||k=='PM'?'AG':k;
 const E=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x=='class')e.className=v;else if(x.startsWith('on'))e[x]=v;else e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e};
 const show=(...n)=>$app.replaceChildren(...n);
 /* ---- storan: db kongsi jika ada, jika tidak localStorage ---- */
-const API="sb_publishable_Zl9drTwKQ0uU7ApZdvQfVg_ZBpAHPfI"; /* TAMPAL URL Google Apps Script (berakhir /exec) di antara tanda petikan ini */
+const API="sb_publishable_Zl9drTwKQ0uU7ApZdvQfVg_ZBpAHPfI"; 
 let ADMKEY='';async function api(b){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});const j=await r.json();if(j.err)throw new Error(j.err);return j}
 let DB=null;const mem={},LS='uasa27:';
 const ready=(async()=>{try{if(window.claude&&claude.use){DB=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),12000))])}}catch(e){DB=null}})();
